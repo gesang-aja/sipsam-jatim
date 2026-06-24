@@ -1,0 +1,294 @@
+/* ==========================================================================
+   SIPSAM JATIM - Modern Dashboard UI Styling Update (Fully Cleaned)
+   ========================================================================== */
+
+/* 1. Pengaturan Scroll Margin & Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+
+#dashboard-section {
+    scroll-margin-top: 50px; 
+}
+
+#trend-section {
+    scroll-margin-top: 50px; 
+}
+
+#peta-section {
+    scroll-margin-top: 50px; 
+}
+
+#detail-section {
+    scroll-margin-top: 30px; 
+}
+
+/* 2. Kustomisasi Background Utama Section */
+.bg-light {
+    background-color: #f4f6f9 !important; 
+}
+
+/* 3. Kustomisasi Card agar Punya Efek Depth Premium */
+.card {
+    border-radius: 14px !important; 
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
+}
+
+/* Override .shadow-sm Bootstrap agar lebih smooth */
+.shadow-sm {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important; 
+}
+
+/* Efek hover interaktif untuk card KPI kecil */
+#dashboard-section .card:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07) !important; 
+}
+
+/* 4. Visual Hierarchy di Dalam Card */
+.card-body h6 {
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+}
+
+.card-body h3 {
+    font-size: 1.85rem;
+    letter-spacing: -0.5px;
+}
+
+/* 5. Styling Tambahan Form Filter Dropdown */
+.form-select {
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.95rem;
+    background-color: #f8fafc;
+}
+
+.form-select:focus {
+    border-color: #198754 !important;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.15) !important;
+}
+
+/* 6. Navbar Blur Effect Styling */
+.navbar {
+    background-color: rgba(25, 135, 84, 0.95) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1050;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url("https://images.unsplash.com/photo-1532996122724-e3c354a0b15b");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding-top: 80px;
+}
+
+/* ==========================================================================
+   MODERN CONTAINER SECTION TITLE DESIGN (SIPSAM JATIM STYLING)
+   ========================================================================== */
+
+/* Box Container Putih untuk Seluruh Judul & Deskripsi Section */
+.section-title-container {
+    background-color: #ffffff;
+    padding: 1rem 2rem;
+    border-radius: 16px; 
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    display: inline-block;
+    width: 100%; 
+    position: relative;
+    overflow: hidden; /* Memotong ujung garis hijau agar melengkung rapi sesuai radius */
+}
+
+/* Text Style untuk H4 di dalam Container Box */
+.section-title-container h4 {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    color: #1e293b !important; 
+    letter-spacing: -0.3px;
+    margin-bottom: 0.25rem;
+    text-align: center;
+}
+
+/* Text Style untuk Deskripsi P di dalam Container Box */
+.section-title-container p {
+    font-size: 0.875rem !important;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Aksen Garis Hijau Lebar Semata Container di Bagian Lantai Bawah Box */
+.section-title-container::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;       
+    height: 5px;        
+    background-color: #198754; 
+}
+
+/* ==========================================================================
+   SECTION 3: TREND CHART UI EXTENSION
+   ========================================================================== */
+
+#trend-section .card {
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05) !important;
+}
+
+#trend-section .card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+#trend-section .form-label {
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+}
+
+#trend-section .row.mb-4 {
+    margin-bottom: 2rem !important; 
+}
+
+#trend-section style {
+    width: 100%;
+}
+
+/* ==========================================================================
+   SECTION 4: PETA & CLUSTER HIGHLIGHT UI
+   ========================================================================== */
+
+#map {
+    border-radius: 8px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.cluster-title-badge {
+    background-color: #ffffff;
+    padding: 1rem 2.5rem;
+    border-radius: 50px; 
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.cluster-title-badge h5 {
+    font-size: 1.15rem;
+    letter-spacing: -0.2px;
+    position: relative;
+}
+
+#peta-section .card.h-100 {
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+    border-left: 1px solid rgba(0,0,0,0.05) !important;
+    border-right: 1px solid rgba(0,0,0,0.05) !important;
+    overflow: hidden; 
+}
+
+#peta-section .bg-light.p-2 {
+    background-color: #f8fafc !important; 
+    border: 1px solid #e2e8f0;
+}
+
+#peta-section .col-md-4 .card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+.badge {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-radius: 6px !important;
+}
+
+/* ==========================================================================
+   SECTION 5: DETAIL TABLE & FILTERS UI POLISHING
+   ========================================================================== */
+
+#detail-section .input-group {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#detail-section .input-group:focus-within {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.15);
+}
+
+#detail-section .form-control {
+    border: none !important;
+    background-color: #ffffff !important;
+    padding: 0.55rem 0.75rem;
+}
+
+#detail-section .input-group-text {
+    border: none !important;
+    background-color: #ffffff !important;
+    color: #94a3b8 !important;
+}
+
+#detail-section .btn-group {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #ffffff;
+    padding: 3px;
+    border: 1px solid #e2e8f0;
+}
+
+#detail-section .btn-group .btn {
+    border-radius: 6px !important;
+    border: none !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+#detail-section .btn-group .btn-outline-secondary.active { background-color: #64748b !important; color: #fff !important; }
+#detail-section .btn-group .btn-outline-success.active { background-color: #198754 !important; color: #fff !important; }
+#detail-section .btn-group .btn-outline-warning.active { background-color: #ffc107 !important; color: #1e293b !important; }
+#detail-section .btn-group .btn-outline-danger.active { background-color: #dc3545 !important; color: #fff !important; }
+
+#detail-section .table-responsive {
+    border-radius: 12px;
+}
+
+#detail-section .table thead {
+    background-color: #f8fafc !important; 
+}
+
+#detail-section .table th {
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+#detail-section .table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+#detail-section .table-hover tbody tr:hover {
+    background-color: rgba(25, 135, 84, 0.04) !important; 
+}
+
+#detail-section .table td {
+    padding: 0.85rem 0.5rem !important;
+    border-bottom: 1px solid #f1f5f9;
+}

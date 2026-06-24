@@ -1,0 +1,474 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            SIPSAM JATIM
+        </a>
+
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse"
+            id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#hero-section">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#dashboard-section">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#trend-section">
+                        Trend
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#peta-section">
+                        Peta
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#detail-section">
+                        Detail
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<section id = "hero-section" class="hero-section">
+
+    <div class="container text-center">
+        <div class="mb-3">
+            <img src="{{ url_for('static', filename='img/logo-jatim.png') }}" 
+                 alt="Logo Jawa Timur" 
+                 style="max-height: 250px; width: auto;" 
+                 class="img-fluid">
+        </div>
+        <h1 class="display-3 fw-bold">
+            SIPSAM JATIM
+        </h1>
+
+        <p class="lead">
+            Sistem Informasi Pemetaan Pengelolaan Sampah
+            Provinsi Jawa Timur
+        </p>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SECTION 1: DASHBOARD KPI MAIN -->
+<section id="dashboard-section" class="pt-4 pb-4 bg-light">
+    <div class="container">
+        
+        <div class="row mb-3 justify-content-center">
+            <div class="col-12"> 
+                <div class="section-title-container shadow-sm">
+                    <h4 class="text-center fw-bold mb-0 text-dark">Dashboard KPI Pengelolaan Sampah Jawa Timur</h4>
+                    <p class="text-muted small mx-auto mb-0" style="max-width: 750px; margin-top: 0.3rem;">
+                        Rangkuman indikator utama capaian pengelolaan, penanganan, dan pengurangan timbulan sampah tahunan di tingkat Provinsi maupun Kabupaten/Kota.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <form method="GET" action="" id="filterForm" class="row g-3 align-items-end">
+
+                    <div class="col-md-6">
+                        <label for="tahun" class="form-label fw-semibold text-secondary">Pilih Tahun</label>
+                        <select name="tahun" id="tahun" class="form-select select2-enable">
+                            {% for t in list_tahun %}
+                                <option value="{{ t }}" {% if selected_tahun == t|string %}selected{% endif %}>{{ t }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="kabkota" class="form-label fw-semibold text-secondary">Pilih Kabupaten/Kota</label>
+                        <select name="kabkota" id="kabkota" class="form-select select2-enable">
+                            <option value="Semua" {% if selected_kabkota == 'Semua' %}selected{% endif %}>Semua Kabupaten/Kota</option>
+                            {% for kab in list_kabkota %}
+                                <option value="{{ kab }}" {% if selected_kabkota == kab %}selected{% endif %}>{{ kab }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 d-none">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">
+                            Terapkan Filter
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body py-4">
+                        <h6 class="text-muted text-uppercase fw-semibold mb-2">Total Timbulan</h6>
+                        <h3 id="totalTimbulan" class="fw-bold text-dark mb-1">{{ "{:,.0f}".format(total_timbulan) }}</h3>
+                        <small class="text-muted">ton/tahun</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body py-4">
+                        <h6 class="text-muted text-uppercase fw-semibold mb-2">Total Penanganan</h6>
+                        <h3 id="totalPenanganan" class="fw-bold mb-1" style="color: #0d6efd;">{{ "{:,.0f}".format(total_penanganan) }}</h3>
+                        <small class="text-muted">ton/tahun</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body py-4">
+                        <h6 class="text-muted text-uppercase fw-semibold mb-2">Total Pengurangan</h6>
+                        <h3 id="totalPengurangan" class="fw-bold text-success mb-1">{{ "{:,.0f}".format(total_pengurangan) }}</h3>
+                        <small class="text-muted">ton/tahun</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body py-4">
+                        <h6 class="text-muted text-uppercase fw-semibold mb-2">Belum Terkelola</h6>
+                        <h3 id="belumTerkelola" class="fw-bold text-danger mb-1">{{ "{:,.0f}".format(belum_terkelola) }}</h3>
+                        <small class="text-muted">ton/tahun</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-secondary mb-4 text-center">Persentase Penanganan</h5>
+                        <div style="height:280px;">
+                            <canvas id="penangananChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-secondary mb-4 text-center">Persentase Pengurangan</h5>
+                        <div style="height:280px;">
+                            <canvas id="penguranganChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-secondary mb-4 text-center">Persentase Sampah Terkelola</h5>
+                        <div style="height:280px;">
+                            <canvas id="kelolaChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+<!-- SECTION 3: TREND PENGELOLAAN SAMPAH TAHUNAN -->
+<section id="trend-section" class="pt-4 pb-4 bg-light"> <div class="container">
+        
+        <div class="row mb-3 justify-content-center">
+            <div class="col-12"> 
+                <div class="section-title-container shadow-sm">
+                    <h4 class="text-center fw-bold mb-0 text-dark">Trend Pengelolaan Sampah Tahunan Jawa Timur</h4>
+                    <p class="text-muted small mx-auto mb-0" style="max-width: 750px; margin-top: 0.3rem;">
+                        Visualisasi tren volume timbulan, penanganan, dan pengurangan sampah dari tahun ke tahun di wilayah Jawa Timur.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                
+                <div class="row mb-4 justify-content-center">
+                    <div class="col-md-6">
+                        <label for="trendKabkota" class="form-label fw-semibold text-secondary text-center d-block mb-2">
+                            Filter Wilayah Trend
+                        </label>
+                        <select id="trendKabkota" class="form-select select2-enable">
+                            <option value="Semua">Semua Kabupaten/Kota (Provinsi)</option>
+                            {% for kab in list_kabkota %}
+                                <option value="{{ kab }}">{{ kab }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div style="height: 480px; position: relative;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<!-- SECTION: PETA CHOROPLETH & ANALISIS CLUSTER (HORIZONTAL LAYOUT) -->
+<section id="peta-section" class="pt-4 pb-4 bg-light bg-light"> <div class="container">
+        
+        <div class="row mb-3 justify-content-center">
+            <div class="col-12"> 
+                <div class="section-title-container shadow-sm">
+                    <h4 class="text-center fw-bold mb-0 text-dark">Peta Wilayah Hasil Clustering Pengelolaan Sampah 2025</h4>
+                    <p class="text-muted small mx-auto mb-0" style="max-width: 750px; margin-top: 0.3rem;">
+                        Pemetaan sebaran Kabupaten/Kota di Jawa Timur yang dikelompokkan berdasarkan kemiripan karakteristik pengolahan sampah.
+                    </p>
+                </div>
+            </div>
+        </div>
+         
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div style="border-radius: 8px; overflow: hidden; position: relative;">
+                            <div id="map" style="height: 520px; width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100 rounded-3" style="border-top: 5px solid #28a745;">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="badge bg-success me-2 px-2.5 py-1.5" style="font-size: 11px;">Cluster 0</span>
+                                <h6 class="fw-bold text-success mb-0" style="font-size: 15px;">Pengelolaan Prima (Hilir Kuat)</h6>
+                            </div>
+                            <p class="text-secondary small mb-4">
+                                Wilayah dengan efisiensi pengolahan sampah akhir terbaik di Jawa Timur. Sangat optimal dalam pemanfaatan serta manajemen infrastruktur pemrosesan hilir (TPA/TPST).
+                            </p>
+                        </div>
+                        
+                        <div class="row g-1 text-center bg-light p-2 rounded-2" style="font-size: 11px;">
+                            <div class="col-3 border-end"><span class="text-muted d-block">✅ Kelola</span><strong class="text-dark">73.2%</strong></div>
+                            <div class="col-3 border-end"><span class="text-muted d-block">⚙️ Tangani</span><strong class="text-dark">71.1%</strong></div>
+                            <div class="col-3 border-end"><span class="text-muted d-block">📉 Reduksi</span><strong class="text-dark">2.1%</strong></div>
+                            <div class="col-3"><span class="text-muted d-block">♻️ Recycle</span><strong class="text-dark">22.0%</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100 rounded-3" style="border-top: 5px solid #ffc107;">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="badge bg-warning text-dark me-2 px-2.5 py-1.5" style="font-size: 11px;">Cluster 2</span>
+                                <h6 class="fw-bold mb-0" style="color: #856404; font-size: 15px;">Progresif Mandiri (Eco-Aware)</h6>
+                            </div>
+                            <p class="text-secondary small mb-4">
+                                Wilayah dengan performa kelola tingkat sedang, namun menjadi <strong>juara utama</strong> dalam gerakan hulu: aksi reduksi sampah mandiri dan tingginya kesadaran daur ulang masyarakat.
+                            </p>
+                        </div>
+                        
+                        <div class="row g-1 text-center bg-light p-2 rounded-2" style="font-size: 11px;">
+                            <div class="col-3 border-end"><span class="text-muted d-block">✅ Kelola</span><strong class="text-dark">51.2%</strong></div>
+                            <div class="col-3 border-end"><span class="text-muted d-block">⚙️ Tangani</span><strong class="text-dark">30.3%</strong></div>
+                            <div class="col-3 border-end"><span class="text-muted d-block">📉 Reduksi</span><strong class="text-dark">21.1%</strong></div>
+                            <div class="col-3"><span class="text-muted d-block">♻️ Recycle</span><strong class="text-dark">27.3%</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100 rounded-3" style="border-top: 5px solid #dc3545;">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="badge bg-danger me-2 px-2.5 py-1.5" style="font-size: 11px;">Cluster 1</span>
+                                <h6 class="fw-bold text-danger mb-0" style="font-size: 15px;">Zona Kritis (Intervensi Ketat)</h6>
+                            </div>
+                            <p class="text-secondary small mb-4">
+                                Wilayah dengan performa pengolahan paling rendah. Aktivitas reduksi sektor hulu hampir lumpuh total dan daya tampung penanganan sampah hilir sangat terbatas.
+                            </p>
+                        </div>
+                        
+                        <div class="row g-1 text-center bg-light p-2 rounded-2" style="font-size: 11px;">
+                            <div class="col-3 border-end"><span class="text-muted d-block">✅ Kelola</span><strong class="text-dark">12.9%</strong></div>
+                            <div class="col-3 border-end"><span class="text-muted d-block">⚙️ Tangani</span><strong class="text-dark">12.0%</strong></div>
+                            <div class="col-3 border-end"><span class="text-muted d-block">📉 Reduksi</span><strong class="text-dark">0.6%</strong></div>
+                            <div class="col-3"><span class="text-muted d-block">♻️ Recycle</span><strong class="text-dark">9.7%</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+</section>
+
+<script>
+    const clusterMapData = {{ cluster_data | safe }};
+    const jajatimGeoJSON = {{ geojson_data | safe }};
+</script>
+
+
+
+
+
+
+<section id="detail-section" class="pt-1 pb-1 bg-light bg-light" style="scroll-margin-top: 75px; min-height: 100vh;"> <div class="container">
+        
+        <div class="row mb-3 justify-content-center">
+            <div class="col-12"> 
+                <div class="section-title-container shadow-sm">
+                    <h4 class="text-center fw-bold mb-0 text-dark">Detail Capaian Indikator Hasil Cluster Wilayah</h4>
+                    <p class="text-muted small mx-auto mb-0" style="max-width: 750px; margin-top: 0.3rem;">
+                        Eksplorasi data tabular angka persen pengelolaan, penanganan, pengurangan, dan daur ulang persampahan per Kabupaten/Kota di Jawa Timur .
+                    </p>
+                </div>
+            </div>
+        </div>
+    
+        <div class="row mb-4 align-items-center g-3">
+            <div class="col-md-5">
+                <div class="input-group input-group-sm shadow-xs">
+                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-search"></i></span>
+                    <input type="text" id="search-wilayah" class="form-control bg-light border-start-0" placeholder="Cari kabupaten/kota..." onkeyup="filterTableDetail()">
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="btn-group btn-group-sm shadow-xs d-flex w-100" role="group" aria-label="Filter Cluster">
+                    <button type="button" id="btn-filter-all" class="btn btn-outline-secondary active w-25" onclick="setClusterFilter('all', this)">Semua Wilayah</button>
+                    <button type="button" class="btn btn-outline-success w-25" onclick="setClusterFilter('0', this)">Cluster 0</button>
+                    <button type="button" class="btn btn-outline-warning text-dark w-25" onclick="setClusterFilter('2', this)">Cluster 2</button>
+                    <button type="button" class="btn btn-outline-danger w-25" onclick="setClusterFilter('1', this)">Cluster 1</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden mb-2">
+            <div class="table-responsive" style="max-height: 550px; overflow-y: auto;">
+                <table class="table table-hover align-middle mb-0 text-center" style="font-size: 13px;">
+                    <thead class="table-light text-secondary border-bottom sticky-top bg-white user-select-none" style="z-index: 5;">
+                        <tr>
+                            <th class="text-start ps-4 py-3 align-middle" style="width: 25%; cursor: pointer;" onclick="sortTable(0)">
+                                Kabupaten / Kota <span class="sort-icon text-muted opacity-75 ms-2" style="font-size: 15px; font-weight: bold;">↕</span>
+                            </th>
+                            <th class="py-3 align-middle" style="cursor: pointer;" onclick="sortTable(1)">
+                                Pengelolaan <span class="sort-icon text-muted opacity-75 ms-2" style="font-size: 15px; font-weight: bold;">↕</span>
+                            </th>
+                            <th class="py-3 align-middle" style="cursor: pointer;" onclick="sortTable(2)">
+                                Penanganan <span class="sort-icon text-muted opacity-75 ms-2" style="font-size: 15px; font-weight: bold;">↕</span>
+                            </th>
+                            <th class="py-3 align-middle" style="cursor: pointer;" onclick="sortTable(3)">
+                                Pengurangan <span class="sort-icon text-muted opacity-75 ms-2" style="font-size: 15px; font-weight: bold;">↕</span>
+                            </th>
+                            <th class="py-3 align-middle" style="cursor: pointer;" onclick="sortTable(4)">
+                                Recycling Rate <span class="sort-icon text-muted opacity-75 ms-2" style="font-size: 15px; font-weight: bold;">↕</span>
+                            </th>
+                            <th class="py-3 align-middle" style="width: 15%;">
+                                Status Cluster
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="body-tabel-detail">
+                        {% for row in kabupaten_data %}
+                        <tr class="cluster-row" data-cluster="{{ row.cluster_id }}" data-nama="{{ row.nama_kabupaten | lower }}">
+                            <td class="text-start ps-4 fw-semibold text-dark">{{ row.nama_kabupaten }}</td>
+                            <td class="text-dark font-monospace fw-medium">{{ row.persen_kelola }}%</td>
+                            <td class="text-muted font-monospace">{{ row.persen_penanganan }}%</td>
+                            <td class="text-muted font-monospace">{{ row.persen_pengurangan }}%</td>
+                            <td class="text-muted font-monospace">{{ row.recycling_rate }}%</td>
+                            <td>
+                                {% if row.cluster_id == 0 %}
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1" style="font-size: 11px; width: 85px;">Cluster 0</span>
+                                {% elif row.cluster_id == 2 %}
+                                    <span class="badge bg-warning bg-opacity-10 border border-warning border-opacity-25 px-2 py-1" style="font-size: 11px; color: #856404; width: 85px;">Cluster 2</span>
+                                {% else %}
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-2 py-1" style="font-size: 11px; width: 85px;">Cluster 1</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
