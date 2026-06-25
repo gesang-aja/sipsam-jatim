@@ -5,7 +5,7 @@ import os
 app = Flask(__name__)
 
 # =====================================================================
-# DYNAMIC PATH RESOLUTION (Anti-Crash saat Deployment)
+# DYNAMIC PATH RESOLUTION
 # =====================================================================
 # Mencari letak folder dari file app.py secara otomatis
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -97,7 +97,6 @@ def hitung_metrik_sampah(tahun, kabkota):
 def home():
     df = df_global.copy()
     df_cluster = df_cluster_global.copy()
-    print("\n=== DATA KOLOM RECYCLING RATE DI CSV ===")
     
     # 1. Buat cluster_dict untuk kebutuhan Map/JS
     cluster_dict = {}

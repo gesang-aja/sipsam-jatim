@@ -305,7 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     
                     <table style="width: 100%; font-size: 12px; border-collapse: collapse; line-height: 1.8;">
                         <tr>
-                            <td style="color: #666; padding: 2px 0;">📦 Total Timbulan</td>
+                            <td style="color: #666; padding: 2px 0;">🗑️ Total Timbulan</td>
                             <td style="text-align: right; font-weight: bold; color: #333;">${formatAngka(timbulan)} <span style="font-size: 10px; font-weight: normal; color: #888;">ton/th</span></td>
                         </tr>
                         <tr>
@@ -313,11 +313,11 @@ document.addEventListener("DOMContentLoaded", function () {
                             <td style="text-align: right; font-weight: bold; color: #198754;">${formatPersen(pKelola)}</td>
                         </tr>
                         <tr style="font-size: 11px; background-color: #f9f9f9;">
-                            <td style="color: #888; padding-left: 12px;">♻️ Pengurangan</td>
+                            <td style="color: #888; padding-left: 12px;">📉 Pengurangan</td>
                             <td style="text-align: right; color: #555;">${formatPersen(pKurang)}</td>
                         </tr>
                         <tr style="font-size: 11px; background-color: #f9f9f9;">
-                            <td style="color: #888; padding-left: 12px;">⚙️ Penanganan</td>
+                            <td style="color: #888; padding-left: 12px;">🚛 Penanganan</td>
                             <td style="text-align: right; color: #555;">${formatPersen(pTangani)}</td>
                         </tr>
                         <tr>
